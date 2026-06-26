@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { eur } from "../lib/format";
+import bikes from "../data/bikes.json";
+
+const sections = [
+  {
+    title: "Hoofdpagina's",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Over ons", href: "/over-ons" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Onze fietsen",
+    links: bikes.map((b: any) => ({ label: `${b.name} — ${eur(b.daily_rate)}/dag`, href: `/${b.slug}` })),
+  },
+  {
+    title: "Juridisch",
+    links: [
+      { label: "Privacybeleid", href: "/privacybeleid" },
+      { label: "Cookiebeleid", href: "/cookiebeleid" },
+      { label: "Algemene voorwaarden", href: "/algemene-voorwaarden" },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Sitemap | Fietsverhuur Epe"
+  description="Bekijk elke pagina op elektrischefietshurenepe.nl — ons fietsaanbod, over ons, contact en juridische pagina's."
+  path="/sitemap"
+>
+  <section class="py-[clamp(56px,9vw,88px)]">
+    <div class="container-site max-w-[760px]">
+      <h1 class="text-[clamp(30px,5vw,46px)] font-bold tracking-tight">Sitemap</h1>
+      <p class="mt-4 text-[17px] text-body">Alle pagina's van de website op één plek.</p>
+      <div class="mt-10 grid gap-10 sm:grid-cols-2">
+        {sections.map((s) => (
+          <div>
+            <h2 class="eyebrow text-faint mb-4">{s.title}</h2>
+            <ul class="space-y-2.5">
+              {s.links.map((l) => (
+                <li><a href={l.href} class="text-[16px] text-ink-soft hover:underline">{l.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

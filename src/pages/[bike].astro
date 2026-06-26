@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import { bikeImage } from "../lib/images";
+import { eur } from "../lib/format";
+import bikes from "../data/bikes.json";
+import seo from "../data/seo.json";
+import { product, breadcrumb } from "../lib/schema";
+
+export function getStaticPaths() {
+  return bikes.map((b: any) => ({ params: { bike: b.slug }, props: { bike: b } }));
+}
+
+const { bike } = Astro.props;
+const meta = (seo as Record<string, any>)[bike.slug];
+const img = bikeImage(bike.slug);
+const bookHref = `/?fiets=${encodeURIComponent(bike.name)}#reserveren`;
+const jsonld = [
+  product(bike),
+  breadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Fietsen", path: "/#fietsen" },
+    { name: bike.name, path: `/${bike.slug}` },
+  ]),
+];
+---
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  path={`/${bike.slug}`}
+  image={`/images/bikes/${bike.slug}.webp`}
+  jsonld={jsonld}
+>
+  <!-- HERO -->
+  <section class="bg-ink text-white text-center py-[clamp(44px,7vw,64px)]">
+    <div class="container-site">
+      <div class="eyebrow text-[#9b9b9b]">{bike.category} · {bike.spec}</div>
+      <h1 class="mt-3.5 text-[clamp(34px,6vw,58px)] font-bold tracking-tight leading-[1.1]">{bike.name}</h1>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <section class="py-[clamp(48px,8vw,72px)]">
+    <div class="container-site max-w-[720px] text-center">
+      {img && (
+        <div class="mb-8">
+          <Image src={img} alt={`${bike.name} huren in Epe`} width={560} height={420} loading="eager"
+            class="w-full max-w-[560px] mx-auto rounded-2xl border border-line bg-[#f4f4f2]" />
+        </div>
+      )}
+      <p class="text-[19px] text-body leading-relaxed">{bike.short_desc}</p>
+      <div class="mt-8 mb-1.5 text-[40px] font-bold">{eur(bike.daily_rate)} <span class="text-[16px] text-muted font-normal">/ dag</span></div>
+      <p class="text-[15px] text-muted">of {eur(bike.weekly_rate)} per week</p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-8">
+        <Button href={bookHref} variant="dark">Deze fiets reserveren</Button>
+        <Button href="/#fietsen" variant="ghost-dark">Bekijk alle fietsen</Button>
+      </div>
+
+      <!-- SEO sectie -->
+      <div class="text-left max-w-[680px] mx-auto mt-12 pt-10 border-t border-line">
+        <h2 class="text-[24px] font-bold tracking-tight mb-3.5">{bike.seo_h2}</h2>
+        {bike.seo_paragraphs[0] && <p class="text-[16px] text-body leading-relaxed mb-4">{bike.seo_paragraphs[0]}</p>}
+        <ul class="my-5">
+          {bike.specs.map((s: any, i: number) => (
+            <li class={`flex justify-between gap-4 py-3 text-[15px] ${i ? "border-t border-line-soft" : ""}`}>
+              <span class="text-muted">{s.label}</span><b class="text-ink-soft">{s.value}</b>
+            </li>
+          ))}
+        </ul>
+        {bike.seo_paragraphs.slice(1).map((p: string) => <p class="text-[16px] text-body leading-relaxed mb-4">{p}</p>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

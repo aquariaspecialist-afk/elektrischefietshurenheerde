@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+<BaseLayout
+  title="Bedankt | Fietsverhuur Epe"
+  description="Bedankt — we hebben je bericht ontvangen en nemen zo snel mogelijk contact met je op."
+  path="/bedankt"
+  noindex
+>
+  <section class="bg-ink text-white">
+    <div class="container-site py-[clamp(72px,12vw,120px)] text-center max-w-[640px]">
+      <div class="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full border border-white/25">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="eyebrow text-[#9b9b9b] mb-5">Bericht ontvangen</p>
+      <h1 class="text-[clamp(32px,5.5vw,54px)] font-bold tracking-tight leading-[1.1]">Bedankt — je bericht is onderweg</h1>
+      <p class="mx-auto max-w-[48ch] mt-6 text-[18px] text-[#cfcfcf] leading-relaxed">
+        We hebben je bericht ontvangen en nemen zo snel mogelijk per e-mail contact met je op om de details te bevestigen.
+      </p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-9">
+        <Button href="/" variant="primary">Terug naar home</Button>
+        <Button href="/#fietsen" variant="ghost">Bekijk de fietsen</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

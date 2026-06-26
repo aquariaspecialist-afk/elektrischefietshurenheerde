@@ -1,0 +1,7 @@
+# robots.txt — Fietsverhuur Epe
+User-agent: *
+Allow: /
+
+Disallow: /bedankt/
+
+Sitemap: https://elektrischefietshurenepe.nl/sitemap-index.xml

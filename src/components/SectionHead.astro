@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  sub?: string;
+  light?: boolean;
+  align?: "center" | "left";
+  class?: string;
+}
+const { eyebrow, title, sub, light = false, align = "center", class: className = "" } = Astro.props;
+const wrap = align === "center" ? "text-center mx-auto max-w-[60ch]" : "text-left";
+---
+<div class={`${wrap} ${className}`}>
+  {eyebrow && (
+    <p class="eyebrow mb-4" style={`color:${light ? "#bdbdbd" : "var(--color-accent)"}`}>{eyebrow}</p>
+  )}
+  <h2
+    class="text-[clamp(28px,4vw,42px)] font-bold tracking-tight leading-[1.15]"
+    style={`color:${light ? "#ffffff" : "var(--color-ink-soft)"}`}
+  >
+    {title}
+  </h2>
+  {sub && (
+    <p class="mt-4 text-[17px] leading-relaxed" style={`color:${light ? "#bdbdbd" : "var(--color-body)"}`}>{sub}</p>
+  )}
+</div>

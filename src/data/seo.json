@@ -1,0 +1,37 @@
+{
+  "home": {
+    "path": "/",
+    "title": "Elektrische fietsen huren in Epe | Fietsverhuur Epe",
+    "description": "Fiets huren in Epe, Heerde & Vaassen. Goed onderhouden e-bikes, mountainbikes, tour- en moederfietsen vanaf €17,50 per dag. Ophalen of bezorgen in de omgeving."
+  },
+  "over-ons": {
+    "path": "/over-ons/",
+    "title": "Over ons | Fietsverhuur Epe",
+    "description": "Lokaal fietsen huren in Epe, Heerde en Vaassen. Goed onderhouden fietsen, persoonlijk advies en flexibele dag- en weektarieven op de Veluwe."
+  },
+  "contact": {
+    "path": "/contact/",
+    "title": "Contact | Fietsverhuur Epe",
+    "description": "Neem contact op met Fietsverhuur Epe. Stuur een bericht voor beschikbaarheid, bezorgen in de omgeving en fietsverhuur per dag of week op de Veluwe."
+  },
+  "e-bike": {
+    "path": "/e-bike/",
+    "title": "E-bike huren in Epe | €27,50 per dag",
+    "description": "Huur een e-bike in Epe vanaf €27,50 per dag of €137,50 per week. Comfortabele elektrische fiets met trapondersteuning. Ophalen of bezorgen in de omgeving."
+  },
+  "mountainbike": {
+    "path": "/mountainbike/",
+    "title": "Elektrische mountainbike huren in Epe | €27,50 per dag",
+    "description": "Huur een elektrische mountainbike in Epe vanaf €27,50 per dag of €137,50 per week. Robuuste e-MTB voor de bospaden van de Veluwe. MTB-helm te huur."
+  },
+  "tourfiets": {
+    "path": "/tourfiets/",
+    "title": "Tourfiets huren in Epe | €17,50 per dag",
+    "description": "Huur een comfortabele tourfiets in Epe vanaf €17,50 per dag of €87,50 per week. Ideaal voor ontspannen ritten door Epe, Heerde en Vaassen."
+  },
+  "moederfiets": {
+    "path": "/moederfiets/",
+    "title": "Moederfiets huren in Epe | €17,50 per dag",
+    "description": "Huur een moederfiets in Epe vanaf €17,50 per dag of €87,50 per week. Lage instap en ruimte voor een kinderzitje. Ideaal voor het hele gezin."
+  }
+}

@@ -1,0 +1,27 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "dark" | "ghost" | "ghost-dark";
+  external?: boolean;
+  class?: string;
+}
+const { href, variant = "dark", external = false, class: className = "" } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center rounded-[var(--radius-btn)] px-7 py-[15px] text-[15px] font-semibold no-underline transition-colors duration-150 border";
+const variants: Record<string, string> = {
+  // teal accent button on dark backgrounds
+  primary: "bg-accent text-white border-transparent hover:bg-accent-hover",
+  // teal accent button on light backgrounds
+  dark: "bg-accent text-white border-transparent hover:bg-accent-hover",
+  // outlined button on dark backgrounds
+  ghost: "bg-transparent text-white border-white/35 hover:border-white",
+  // outlined button on light backgrounds
+  "ghost-dark": "bg-white text-ink border-[#cfcfcf] hover:border-ink",
+};
+const rel = external ? "noopener" : undefined;
+const target = external ? "_blank" : undefined;
+---
+<a href={href} class={`${base} ${variants[variant]} ${className}`} rel={rel} target={target}>
+  <slot />
+</a>

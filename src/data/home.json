@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Elektrische fietsen huren · Epe, Heerde & Vaassen",
+    "h1": "Ontdek de Veluwe op de fiets",
+    "lead": "Betrouwbare fietsverhuur in Epe en omgeving. Van krachtige e-bikes tot comfortabele tourfietsen, allemaal goed onderhouden en klaar om de mooiste routes van de Veluwe te verkennen. Huur per dag of voordelig per week."
+  },
+  "intro": {
+    "eyebrow": "Welkom",
+    "h2": "Fiets huren in Epe en op de Veluwe",
+    "paragraphs": [
+      "Op zoek naar een fiets in Epe? Bij Fietsverhuur Epe huur je eenvoudig een elektrische fiets, mountainbike, tourfiets of moederfiets. Of je nu een dagje de bossen in wilt, een gezinstocht plant of de hele week op de Veluwe verblijft, wij hebben de juiste fiets voor jou. Elke fiets wordt goed onderhouden en staat klaar voor vertrek.",
+      "Kies een flexibel dag- of weektarief, met ophalen in Epe of bezorgen in Heerde, Vaassen en de directe omgeving. Vraag gerust naar de mogelijkheden voor langere periodes."
+    ],
+    "facts_title": "Goed om te weten",
+    "facts": [
+      { "label": "Ophalen in Epe", "value": "Vanaf 1 dag" },
+      { "label": "Bezorgen in de omgeving", "value": "In overleg" },
+      { "label": "MTB-helm te huur", "value": "€2,00 per dag" },
+      { "label": "Borg per fiets", "value": "€50,00" },
+      { "label": "Weekkorting", "value": "Voordelig tarief" }
+    ]
+  },
+  "why": {
+    "eyebrow": "Waarom bij ons huren",
+    "h2": "Zorgeloos op pad, elke rit",
+    "items": [
+      { "num": "01", "h3": "Goed onderhouden fietsen", "p": "Elke fiets wordt regelmatig nagekeken en schoongemaakt, zodat je veilig en comfortabel op pad gaat. Banden op spanning, remmen in orde en accu volledig opgeladen." },
+      { "num": "02", "h3": "Bezorgen in de omgeving", "p": "Liever niet ophalen? We bezorgen de fietsen in overleg in Epe, Heerde, Vaassen en directe omgeving, zodat je meteen kunt vertrekken vanaf je vakantieadres of camping." },
+      { "num": "03", "h3": "Persoonlijk advies", "p": "We leggen je rustig uit hoe de fiets en de trapondersteuning werken en geven tips voor de mooiste routes over de Veluwe. Vragen? We helpen je graag verder." }
+    ]
+  },
+  "need": {
+    "eyebrow": "Voordat je vertrekt",
+    "h2": "Wat we van je nodig hebben",
+    "sub": "Een paar eenvoudige zaken om je op weg te helpen.",
+    "items": [
+      { "step": "01", "h3": "Legitimatiebewijs", "p": "Een geldig legitimatiebewijs (ID, paspoort of rijbewijs) voor onze administratie." },
+      { "step": "02", "h3": "Borg per fiets", "p": "Een borg van €50,00 per fiets, die je na het terugbrengen weer volledig terugkrijgt." },
+      { "step": "03", "h3": "Reservering vooraf", "p": "Reserveren wordt aanbevolen, zodat je zeker bent van de fiets van je keuze op de gewenste dag." }
+    ]
+  },
+  "faq": {
+    "h2": "Veelgestelde vragen over fietsverhuur in Epe",
+    "items": [
+      { "q": "Waar kan ik een fiets huren in Epe?", "a": "Bij Fietsverhuur Epe huur je elektrische fietsen, mountainbikes, tourfietsen en moederfietsen. Je haalt de fiets op in Epe of laat hem in overleg bezorgen in Heerde, Vaassen en de directe omgeving." },
+      { "q": "Wat kost het om een fiets te huren?", "a": "Een tourfiets of moederfiets huur je al vanaf €17,50 per dag of €87,50 per week. Een e-bike of elektrische mountainbike kost €27,50 per dag of €137,50 per week. Een MTB-helm huur je erbij voor €2,00 per dag." },
+      { "q": "Kunnen jullie de fiets bezorgen?", "a": "Ja, in overleg bezorgen we de fietsen in Epe, Heerde, Vaassen, Emst, Oene en de directe omgeving, zodat je meteen kunt vertrekken." },
+      { "q": "Wat heb ik nodig om een fiets te huren?", "a": "Een geldig legitimatiebewijs en een borg van €50,00 per fiets. De borg krijg je na het terugbrengen volledig terug. Reserveren vooraf wordt aanbevolen." }
+    ]
+  },
+  "reviews": {
+    "h2": "Geliefd bij fietsers op de Veluwe",
+    "sub": "Een paar woorden van klanten die de Veluwe op de fiets ontdekten.",
+    "items": [
+      { "text": "Heerlijke e-bikes gehuurd voor een week op de Veluwe. Keurig onderhouden, accu deed het de hele dag en het ophalen was zo geregeld. Echt een aanrader!", "name": "Sandra Veldkamp", "place": "Apeldoorn" },
+      { "text": "Met het hele gezin gefietst dankzij de moederfiets en een kinderzitje. Vriendelijke service en goede uitleg. We komen volgend jaar zeker terug.", "name": "Mark Jansen", "place": "Zwolle" },
+      { "text": "De elektrische mountainbike was top voor de bospaden rond Epe. Stevige fiets, lekker veel ondersteuning. Binnen vijf minuten geregeld.", "name": "Rob Mulder", "place": "Heerde" },
+      { "text": "Tourfietsen gehuurd voor een dagje uit. Comfortabel, goed afgesteld en een eerlijke prijs. Prima geholpen met routetips.", "name": "Annemiek de Groot", "place": "Vaassen" },
+      { "text": "Snel en netjes geregeld, fietsen werden zelfs bij ons op de camping gebracht. Top service, dik tevreden.", "name": "Peter Bakker", "place": "Emst" },
+      { "text": "Wat een mooie manier om de Veluwe te zien. De e-bike reed fantastisch en de uitleg vooraf was duidelijk. Vijf sterren.", "name": "Lisette Hofman", "place": "Amersfoort" }
+    ]
+  },
+  "contact_strip": {
+    "eyebrow": "Vragen?",
+    "h2": "Stel ze gerust, we helpen je graag",
+    "p": "Vraag ons naar beschikbaarheid, bezorgen in de omgeving, weektarieven of wat je verder maar wilt weten."
+  }
+}

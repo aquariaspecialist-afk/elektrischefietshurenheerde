@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Self-hosted Inter (Latin subset only, variable weight) */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+/* ----------------------------------------------------------------
+   Fietsverhuur Epe — design tokens
+   Minimal black-and-white system with a Veluwe teal accent.
+----------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* Brand / ink scale */
+  --color-ink: #0e0e0e;        /* hero + dark sections, primary buttons */
+  --color-ink-soft: #141414;   /* body headings */
+  --color-body: #444444;       /* body copy */
+  --color-muted: #6f6f6f;      /* secondary copy — WCAG AA on white (5.1:1) */
+  --color-faint: #6f6f6f;      /* eyebrows / labels — WCAG AA on white */
+
+  /* Veluwe accent — Teal (WCAG AA on white, 5.0:1) */
+  --color-accent: #0d7d74;
+  --color-accent-hover: #0a5d56;
+  --color-surface: #f7f7f5;    /* alt section background */
+  --color-line: #ececec;       /* hairline borders */
+  --color-line-soft: #f0f0f0;
+
+  /* Layout */
+  --container-site: 1120px;
+
+  /* Radii to match the current cards/buttons */
+  --radius-btn: 6px;
+  --radius-card: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink-soft);
+  background: #ffffff;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared utility: site container */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Tracking for the uppercase eyebrow labels */
+@utility eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}

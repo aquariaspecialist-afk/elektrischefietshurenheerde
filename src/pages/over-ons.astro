@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import SectionHead from "../components/SectionHead.astro";
+import about from "../data/about.json";
+import seo from "../data/seo.json";
+import { breadcrumb } from "../lib/schema";
+
+const meta = seo["over-ons"];
+const jsonld = [breadcrumb([{ name: "Home", path: "/" }, { name: "Over ons", path: "/over-ons" }])];
+---
+<BaseLayout title={meta.title} description={meta.description} path="/over-ons" jsonld={jsonld}>
+  <!-- HERO -->
+  <section class="bg-ink text-white text-center py-[clamp(44px,7vw,64px)]">
+    <div class="container-site">
+      <p class="eyebrow text-[#9b9b9b]">{about.eyebrow}</p>
+      <h1 class="mt-3.5 mx-auto max-w-[18ch] text-[clamp(34px,6vw,58px)] font-bold tracking-tight leading-[1.1]">{about.h1}</h1>
+    </div>
+  </section>
+
+  <!-- VERHAAL -->
+  <section class="py-[clamp(60px,9vw,88px)]">
+    <div class="container-site max-w-[760px]">
+      <h2 class="text-[clamp(26px,4vw,38px)] font-bold tracking-tight leading-[1.15] mb-6">{about.lead_h2}</h2>
+      {about.intro_paragraphs.map((p) => <p class="mt-4 text-[17px] text-body leading-relaxed">{p}</p>)}
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-surface py-[clamp(44px,7vw,64px)]">
+    <div class="container-site grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {about.stats.map((s) => (
+        <div>
+          <div class="text-[clamp(32px,5vw,46px)] font-bold tracking-tight">{s.value}</div>
+          <div class="mt-1 text-[14px] text-muted">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- BETROUWBAAR -->
+  <section class="py-[clamp(60px,9vw,88px)]">
+    <div class="container-site max-w-[760px]">
+      <h2 class="text-[clamp(24px,3.5vw,34px)] font-bold tracking-tight mb-6">{about.reliable_h2}</h2>
+      {about.reliable_paragraphs.map((p) => <p class="mt-4 text-[17px] text-body leading-relaxed">{p}</p>)}
+    </div>
+  </section>
+
+  <!-- WAAROM -->
+  <section class="bg-surface py-[clamp(60px,9vw,88px)]">
+    <div class="container-site">
+      <SectionHead title={about.why_h2} class="mb-14" />
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {about.why.map((it) => (
+          <div class="bg-white border border-line rounded-[var(--radius-card)] p-7">
+            <h3 class="text-[17px] font-bold tracking-tight mb-2.5">{it.h3}</h3>
+            <p class="text-[14px] text-muted leading-relaxed">{it.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-ink text-white text-center py-[clamp(60px,9vw,88px)]">
+    <div class="container-site">
+      <h2 class="text-[clamp(26px,4vw,40px)] font-bold tracking-tight">{about.cta_h2}</h2>
+      <p class="mx-auto max-w-[50ch] mt-4 text-[17px] text-[#bdbdbd]">{about.cta_p}</p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-8">
+        <Button href="/#reserveren" variant="primary">Fiets reserveren</Button>
+        <Button href="/contact" variant="ghost">Neem contact op</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

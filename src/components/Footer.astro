@@ -1,0 +1,54 @@
+---
+import Logo from "./Logo.astro";
+import site from "../data/site.json";
+import bikes from "../data/bikes.json";
+
+const year = new Date().getFullYear();
+const fleetLinks = bikes.map((b: any) => ({ label: b.name, href: `/${b.slug}` }));
+---
+<footer class="bg-ink text-white">
+  <div class="container-site py-16">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-16">
+      <div>
+        <Logo light />
+        <p class="mt-5 max-w-xs text-[15px] leading-relaxed text-[#bdbdbd]">
+          Betrouwbare fietsverhuur in {site.location}. Goed onderhouden fietsen,
+          op te halen in Epe of te bezorgen in de omgeving.
+        </p>
+        <a
+          href="/#reserveren"
+          class="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-btn)] border border-white/35 px-5 py-2.5 text-[14px] font-semibold text-white hover:border-white transition-colors"
+        >
+          Fiets reserveren
+        </a>
+      </div>
+
+      <div>
+        <h3 class="eyebrow text-[#7d7d7d] mb-4">Onze fietsen</h3>
+        <ul class="grid grid-cols-1 gap-2.5">
+          {fleetLinks.map((l) => (
+            <li><a href={l.href} class="text-[15px] text-[#cfcfcf] hover:text-white transition-colors">{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="eyebrow text-[#7d7d7d] mb-4">Meer</h3>
+        <ul class="grid grid-cols-1 gap-2.5">
+          <li><a href="/over-ons" class="text-[15px] text-[#cfcfcf] hover:text-white transition-colors">Over ons</a></li>
+          <li><a href="/contact" class="text-[15px] text-[#cfcfcf] hover:text-white transition-colors">Contact</a></li>
+          <li><a href="/#reserveren" class="text-[15px] text-[#cfcfcf] hover:text-white transition-colors">Reserveren</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-7 border-t border-[#2a2a2a] flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <p class="text-[13px] text-[#8a8a8a]">© {year} {site.name}. Alle rechten voorbehouden.</p>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#8a8a8a]" aria-label="Juridisch">
+        <a href="/privacybeleid" class="hover:text-white transition-colors">Privacybeleid</a>
+        <a href="/cookiebeleid" class="hover:text-white transition-colors">Cookiebeleid</a>
+        <a href="/algemene-voorwaarden" class="hover:text-white transition-colors">Algemene voorwaarden</a>
+      </nav>
+    </div>
+  </div>
+</footer>

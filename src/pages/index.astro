@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import SectionHead from "../components/SectionHead.astro";
+import BikeCard from "../components/BikeCard.astro";
+import BookingForm from "../components/BookingForm.astro";
+import home from "../data/home.json";
+import bikes from "../data/bikes.json";
+import seo from "../data/seo.json";
+import { localBusiness, faqPage } from "../lib/schema";
+
+const meta = seo.home;
+const jsonld = [localBusiness(), faqPage(home.faq.items)];
+---
+<BaseLayout title={meta.title} description={meta.description} path="/" jsonld={jsonld}>
+  <!-- HERO -->
+  <section class="bg-ink text-white text-center">
+    <div class="container-site py-[clamp(56px,9vw,80px)]">
+      <p class="eyebrow text-[#9b9b9b] mb-5">{home.hero.eyebrow}</p>
+      <h1 class="mx-auto max-w-[14ch] text-[clamp(38px,6vw,66px)] font-bold tracking-tight leading-[1.1]">{home.hero.h1}</h1>
+      <p class="mx-auto max-w-[60ch] mt-6 text-[clamp(17px,2.2vw,20px)] text-[#cfcfcf] leading-relaxed">{home.hero.lead}</p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-9">
+        <Button href="#reserveren" variant="primary">Fiets reserveren</Button>
+        <Button href="/contact" variant="ghost">Neem contact op</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="py-[clamp(60px,9vw,88px)]">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+      <div>
+        <p class="eyebrow text-accent mb-5">{home.intro.eyebrow}</p>
+        <h2 class="text-[clamp(28px,4vw,40px)] font-bold tracking-tight leading-[1.15] max-w-[22ch]">{home.intro.h2}</h2>
+        {home.intro.paragraphs.map((p) => <p class="mt-4 text-[17px] text-body leading-relaxed">{p}</p>)}
+      </div>
+      <div class="border border-[#e7e7e7] rounded-[10px] p-7">
+        <h3 class="eyebrow text-[14px] tracking-[0.12em] text-faint mb-4">{home.intro.facts_title}</h3>
+        <ul>
+          {home.intro.facts.map((f, i) => (
+            <li class={`flex justify-between gap-4 py-3 text-[15px] ${i ? "border-t border-line-soft" : ""}`}>
+              <span class="text-muted">{f.label}</span><b class="font-semibold text-ink-soft">{f.value}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIETSEN -->
+  <section id="fietsen" class="bg-surface py-[clamp(60px,9vw,88px)] scroll-mt-[68px]">
+    <div class="container-site">
+      <SectionHead eyebrow="Ons aanbod" title="Fietsen voor elke rit over de Veluwe" sub="Goed onderhouden fietsen voor elk budget en elke tocht. Prijzen zijn per dag." class="mb-14" />
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {bikes.map((b) => <BikeCard bike={b} loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WAAROM -->
+  <section class="py-[clamp(60px,9vw,88px)]">
+    <div class="container-site">
+      <SectionHead eyebrow={home.why.eyebrow} title={home.why.h2} class="mb-14" />
+      <div class="grid gap-10 md:grid-cols-3">
+        {home.why.items.map((it) => (
+          <div>
+            <div class="text-[13px] font-bold tracking-[0.1em] text-[#bbb] mb-4">{it.num}</div>
+            <h3 class="text-[20px] font-bold tracking-tight mb-3">{it.h3}</h3>
+            <p class="text-[15px] text-muted leading-relaxed">{it.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NODIG -->
+  <section class="bg-ink text-white py-[clamp(60px,9vw,88px)]">
+    <div class="container-site">
+      <SectionHead eyebrow={home.need.eyebrow} title={home.need.h2} sub={home.need.sub} light class="mb-14" />
+      <div class="grid gap-6 md:grid-cols-3">
+        {home.need.items.map((it) => (
+          <div class="border border-[#2a2a2a] rounded-[var(--radius-card)] p-7">
+            <div class="text-[13px] tracking-[0.1em] text-[#7d7d7d] font-bold mb-3.5">{it.step}</div>
+            <h3 class="text-[18px] font-bold tracking-tight mb-2.5">{it.h3}</h3>
+            <p class="text-[14px] text-[#bdbdbd] leading-relaxed">{it.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVEREN -->
+  <section id="reserveren" class="bg-surface py-[clamp(60px,9vw,88px)] scroll-mt-[68px]">
+    <div class="container-site">
+      <SectionHead eyebrow="Reserveren" title="Reserveer je fiets in 3 stappen" sub="Kies je fiets, je periode en vul je gegevens in. We bevestigen je reservering per e-mail." class="mb-14" />
+      <BookingForm />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-[clamp(60px,9vw,88px)]">
+    <div class="container-site max-w-[820px]">
+      <SectionHead eyebrow="Veelgestelde vragen" title={home.faq.h2} class="mb-12" />
+      <div>
+        {home.faq.items.map((f, i) => (
+          <div class={`py-6 ${i ? "border-t border-line" : ""}`}>
+            <h3 class="text-[18px] font-bold tracking-tight mb-2">{f.q}</h3>
+            <p class="text-[15px] text-muted leading-relaxed">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="bg-surface py-[clamp(60px,9vw,88px)]">
+    <div class="container-site">
+      <SectionHead eyebrow="Beoordelingen" title={home.reviews.h2} sub={home.reviews.sub} class="mb-14" />
+      <div class="grid gap-5 md:grid-cols-3">
+        {home.reviews.items.map((r) => (
+          <figure class="bg-white border border-line rounded-[var(--radius-card)] p-7 flex flex-col">
+            <div class="text-ink tracking-[3px] text-[15px] mb-3.5" aria-hidden="true">★★★★★</div>
+            <blockquote class="flex-1 text-[15px] text-[#333] leading-relaxed">{r.text}</blockquote>
+            <figcaption class="mt-5"><b class="block text-[14px] text-ink-soft">{r.name}</b><span class="text-[13px] text-muted">{r.place}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <section class="py-[clamp(60px,9vw,88px)] text-center">
+    <div class="container-site">
+      <p class="eyebrow text-accent mb-4">{home.contact_strip.eyebrow}</p>
+      <h2 class="text-[clamp(26px,4vw,40px)] font-bold tracking-tight">{home.contact_strip.h2}</h2>
+      <p class="mx-auto max-w-[50ch] mt-4 text-[17px] text-muted">{home.contact_strip.p}</p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-8">
+        <Button href="/contact" variant="dark">Neem contact op</Button>
+        <Button href="#reserveren" variant="ghost-dark">Fiets reserveren</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

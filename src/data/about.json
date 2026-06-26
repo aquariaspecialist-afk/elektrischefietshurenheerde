@@ -1,0 +1,29 @@
+{
+  "eyebrow": "Ons verhaal",
+  "h1": "Jouw fietsverhuur op de Veluwe",
+  "lead_h2": "Lokaal fietsen huren in Epe",
+  "intro_paragraphs": [
+    "Fietsverhuur Epe is ontstaan uit een simpel idee: het ontdekken van de Veluwe makkelijk, betaalbaar en zorgeloos maken. Wat begon met een handvol fietsen is uitgegroeid tot een vertrouwd lokaal verhuuradres voor toeristen, dagjesmensen en mensen die hier verblijven.",
+    "We regelen alles zelf, van het onderhoud en de afstelling tot het bezorgen en de uitleg onderweg. Zo kun jij je richten op het belangrijkste: genieten van de bossen, heide en dorpen rond Epe, Heerde en Vaassen."
+  ],
+  "stats": [
+    { "value": "4", "label": "Soorten fietsen" },
+    { "value": "3", "label": "Plaatsen: Epe, Heerde, Vaassen" },
+    { "value": "100%", "label": "Goed onderhouden" },
+    { "value": "5★", "label": "Beoordeelde service" }
+  ],
+  "reliable_h2": "Fietsen waar je op kunt rekenen",
+  "reliable_paragraphs": [
+    "Elke fiets in ons aanbod wordt regelmatig nagekeken en goed onderhouden. Van voordelige tourfietsen en moederfietsen tot krachtige e-bikes en elektrische mountainbikes: voor elk budget en elke rit hebben we de juiste fiets.",
+    "Huur flexibel per dag of per week, met ophalen in Epe of bezorgen in Heerde, Vaassen en de directe omgeving. Een MTB-helm huur je eenvoudig erbij."
+  ],
+  "why_h2": "Waarom fietsers voor ons kiezen",
+  "why": [
+    { "h3": "Goed onderhouden fietsen", "p": "Schoon, nagekeken en klaar voor vertrek, elke keer weer." },
+    { "h3": "Bezorgen in de omgeving", "p": "In overleg gebracht naar je adres in Epe, Heerde of Vaassen." },
+    { "h3": "Vriendelijk en lokaal", "p": "We helpen je op weg en geven tips voor de mooiste routes." },
+    { "h3": "Flexibel huren", "p": "Een dagje uit of een hele week, met voordelig weektarief." }
+  ],
+  "cta_h2": "Klaar om de Veluwe te ontdekken?",
+  "cta_p": "Kies je fiets en reserveer in een paar minuten."
+}

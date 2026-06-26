@@ -1,0 +1,254 @@
+---
+import bikes from "../data/bikes.json";
+import site from "../data/site.json";
+import { eur } from "../lib/format";
+
+// web3forms access key — valt terug op de ingestelde sleutel; per omgeving te overschrijven.
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? site.web3forms_key;
+---
+<div class="max-w-[760px] mx-auto bg-white border border-line rounded-2xl p-7 sm:p-10 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
+  <!-- stappen -->
+  <div class="flex gap-2 mb-8" id="bk-steps">
+    {["Fiets", "Periode", "Gegevens"].map((label, i) => (
+      <div
+        class="flex-1 text-center text-[12px] font-semibold uppercase tracking-wide pb-3 border-b-2 border-line text-[#aaa]"
+        data-dot={i + 1}
+      >
+        {i + 1} · {label}
+      </div>
+    ))}
+  </div>
+
+  <form id="bk-form">
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value="Nieuwe reservering fietsverhuur" />
+    <input type="hidden" name="from_name" value={site.name} />
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+    <!-- STAP 1 -->
+    <div data-pane="1">
+      <h3 class="text-[22px] font-bold tracking-tight text-ink-soft">Kies je fiets</h3>
+      <p class="mt-1.5 mb-6 text-[14px] text-muted">Selecteer de fiets die je wilt huren.</p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {bikes.map((b: any) => (
+          <label class="bk-bike flex justify-between items-center gap-3 border border-[#e3e3e3] rounded-[10px] px-4 py-4 cursor-pointer transition hover:border-[#bbb]">
+            <span>
+              <span class="block font-semibold text-[15px] text-ink-soft">{b.name}</span>
+              <span class="text-[12px] text-muted">{b.category}</span>
+            </span>
+            <span class="font-bold text-[15px] whitespace-nowrap">{eur(b.daily_rate)}</span>
+            <input type="radio" name="fiets" value={b.name} data-rate={b.daily_rate} data-weekly={b.weekly_rate} class="sr-only" />
+          </label>
+        ))}
+      </div>
+      <p class="text-[#b00020] text-[13px] mt-3 min-h-[18px]" data-err="1"></p>
+      <div class="flex justify-end mt-6">
+        <button type="button" class="bk-btn-dark" data-next="2">Verder</button>
+      </div>
+    </div>
+
+    <!-- STAP 2 -->
+    <div data-pane="2" hidden>
+      <h3 class="text-[22px] font-bold tracking-tight text-ink-soft">Kies je periode</h3>
+      <p class="mt-1.5 mb-6 text-[14px] text-muted">Geef aan hoe je de fiets wilt ontvangen en voor hoe lang.</p>
+      <div class="mb-4">
+        <label class="block text-[13px] font-semibold mb-1.5">Ophalen of bezorgen</label>
+        <select id="bk-method" name="ophalen_bezorgen" aria-label="Ophalen of bezorgen" class="bk-input">
+          <option value="Ophalen in Epe">Ophalen in Epe</option>
+          <option value="Bezorgen in de omgeving">Bezorgen in de omgeving (in overleg)</option>
+        </select>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="block text-[13px] font-semibold mb-1.5">Startdatum</label><input type="date" id="bk-start" name="startdatum" aria-label="Startdatum" class="bk-input" /></div>
+        <div><label class="block text-[13px] font-semibold mb-1.5">Einddatum</label><input type="date" id="bk-end" name="einddatum" aria-label="Einddatum" class="bk-input" /></div>
+      </div>
+      <label class="flex items-center gap-3 mt-4 cursor-pointer select-none">
+        <input type="checkbox" id="bk-helmet" class="h-4 w-4 accent-accent" />
+        <span class="text-[14px] text-body">MTB-helm toevoegen (+€2,00 per dag)</span>
+      </label>
+      <div class="bg-surface rounded-[10px] px-5 py-4 mt-5">
+        <div class="flex justify-between py-1.5 text-[14px] text-body"><span>Fiets</span><b id="bk-sum-bike" class="text-ink-soft">-</b></div>
+        <div class="flex justify-between py-1.5 text-[14px] text-body"><span>Tarief</span><b id="bk-sum-rate" class="text-ink-soft">-</b></div>
+        <div class="flex justify-between py-1.5 text-[14px] text-body"><span>Duur</span><b id="bk-sum-days" class="text-ink-soft">-</b></div>
+        <div class="flex justify-between py-1.5 text-[14px] text-body" id="bk-sum-helmet-row" hidden><span>MTB-helm</span><b id="bk-sum-helmet" class="text-ink-soft">-</b></div>
+        <div class="flex justify-between border-t border-[#e3e3e3] mt-2 pt-3 text-[18px] font-bold text-ink"><span>Geschat totaal</span><b id="bk-sum-total">-</b></div>
+      </div>
+      <p class="text-[#b00020] text-[13px] mt-3 min-h-[18px]" data-err="2"></p>
+      <div class="flex justify-between mt-6">
+        <button type="button" class="bk-btn-ghost" data-prev="1">Terug</button>
+        <button type="button" class="bk-btn-dark" data-next="3">Verder</button>
+      </div>
+    </div>
+
+    <!-- STAP 3 -->
+    <div data-pane="3" hidden>
+      <h3 class="text-[22px] font-bold tracking-tight text-ink-soft">Je gegevens</h3>
+      <p class="mt-1.5 mb-6 text-[14px] text-muted">Hiermee bevestigen we je reservering.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="block text-[13px] font-semibold mb-1.5">Naam</label><input type="text" id="bk-name" name="naam" placeholder="Je naam" aria-label="Naam" class="bk-input" /></div>
+        <div><label class="block text-[13px] font-semibold mb-1.5">E-mail</label><input type="email" id="bk-email" name="email" placeholder="jij@email.nl" aria-label="E-mail" class="bk-input" /></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 mt-1">
+        <div><label class="block text-[13px] font-semibold mb-1.5">Telefoon</label><input type="tel" id="bk-phone" name="telefoon" placeholder="06 ..." aria-label="Telefoon" class="bk-input" /></div>
+        <div><label class="block text-[13px] font-semibold mb-1.5">Adres (bij bezorgen)</label><input type="text" id="bk-area" name="bezorgadres" placeholder="bijv. Epe, Heerde of camping" aria-label="Adres voor bezorgen" class="bk-input" /></div>
+      </div>
+      <div class="mt-1"><label class="block text-[13px] font-semibold mb-1.5">Opmerkingen (optioneel)</label><textarea id="bk-msg" name="opmerkingen" rows="3" placeholder="Vragen of speciale wensen, bijv. een kinderzitje" aria-label="Opmerkingen (optioneel)" class="bk-input"></textarea></div>
+      <div class="mt-4 text-[15px] text-body"><p class="font-bold text-ink-soft mb-1">Samenvatting</p><p id="bk-review">-</p></div>
+      <p class="text-[#b00020] text-[13px] mt-3 min-h-[18px]" data-err="3"></p>
+      <div class="flex justify-between mt-6">
+        <button type="button" class="bk-btn-ghost" data-prev="2">Terug</button>
+        <button type="submit" class="bk-btn-dark" id="bk-submit">Reservering versturen</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<style>
+  .bk-input { width:100%; padding:13px 14px; border:1px solid #d8d8d8; border-radius:8px; font-size:15px; font-family:inherit; color:#141414; background:#fff; }
+  .bk-input:focus { outline:none; border-color:#0e0e0e; }
+  .bk-btn-dark { background:#0e0e0e; color:#fff; padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px; }
+  .bk-btn-dark:hover { background:#2a2a2a; }
+  .bk-btn-dark:disabled { opacity:.6; }
+  .bk-btn-ghost { background:#fff; color:#0e0e0e; border:1px solid #cfcfcf; padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px; }
+  .bk-bike.is-sel { border-color:#0e0e0e; box-shadow: inset 0 0 0 1px #0e0e0e; }
+</style>
+
+<script>
+  const HELMET_DAILY = 2;
+  const HELMET_WEEKLY = 10;
+
+  const euro = (n: number) => n.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+  const rentalPrice = (daily: number, weekly: number, days: number) => {
+    if (days <= 0) return 0;
+    const weeks = Math.floor(days / 7);
+    const rest = days - weeks * 7;
+    return weeks * weekly + Math.min(rest * daily, weekly);
+  };
+
+  const form = document.getElementById("bk-form") as HTMLFormElement | null;
+  if (form) {
+    const $ = (s: string) => form.querySelector(s) as HTMLElement | null;
+    const all = (s: string) => Array.from(form.querySelectorAll(s));
+    const state = { bike: "", rate: 0, weekly: 0, method: "Ophalen in Epe", start: "", end: "", days: 0, helmet: false, total: 0 };
+
+    const go = (n: number) => {
+      all("[data-pane]").forEach((p) => ((p as HTMLElement).hidden = (p as HTMLElement).dataset.pane !== String(n)));
+      all("[data-dot]").forEach((d) => {
+        const dn = Number((d as HTMLElement).dataset.dot);
+        d.classList.toggle("text-ink", dn <= n);
+        d.classList.toggle("border-ink", dn === n);
+        d.classList.toggle("text-[#aaa]", dn > n);
+      });
+      document.getElementById("reserveren")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    const setErr = (s: number, m: string) => { const e = form.querySelector(`[data-err="${s}"]`); if (e) e.textContent = m || ""; };
+    const fmt = (s: string) => new Date(s).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
+
+    all(".bk-bike").forEach((lab) =>
+      lab.addEventListener("click", () => {
+        all(".bk-bike").forEach((l) => l.classList.remove("is-sel"));
+        lab.classList.add("is-sel");
+        const inp = lab.querySelector("input") as HTMLInputElement;
+        inp.checked = true;
+        state.bike = inp.value; state.rate = Number(inp.dataset.rate); state.weekly = Number(inp.dataset.weekly);
+        setErr(1, "");
+      })
+    );
+
+    const recalc = () => {
+      state.method = ($("#bk-method") as HTMLSelectElement).value;
+      state.start = ($("#bk-start") as HTMLInputElement).value;
+      state.end = ($("#bk-end") as HTMLInputElement).value;
+      state.helmet = ($("#bk-helmet") as HTMLInputElement).checked;
+      state.days = 0;
+      if (state.start && state.end) {
+        const d = Math.round((+new Date(state.end) - +new Date(state.start)) / 86400000);
+        state.days = d > 0 ? d : 0;
+      }
+      const bikeTotal = rentalPrice(state.rate, state.weekly, state.days);
+      const helmetTotal = state.helmet ? rentalPrice(HELMET_DAILY, HELMET_WEEKLY, state.days) : 0;
+      state.total = bikeTotal + helmetTotal;
+      ($("#bk-sum-bike") as HTMLElement).textContent = state.bike || "-";
+      ($("#bk-sum-rate") as HTMLElement).textContent = state.rate ? `${euro(state.rate)} / dag · ${euro(state.weekly)} / week` : "-";
+      ($("#bk-sum-days") as HTMLElement).textContent = state.days ? state.days + " dag" + (state.days > 1 ? "en" : "") : "-";
+      const hrow = $("#bk-sum-helmet-row") as HTMLElement;
+      hrow.hidden = !state.helmet;
+      ($("#bk-sum-helmet") as HTMLElement).textContent = state.helmet && state.days ? euro(helmetTotal) : "-";
+      ($("#bk-sum-total") as HTMLElement).textContent = state.total ? euro(state.total) : "-";
+    };
+    ["#bk-method", "#bk-start", "#bk-end", "#bk-helmet"].forEach((s) => $(s)?.addEventListener("change", () => { recalc(); setErr(2, ""); }));
+
+    // standaarddatums: morgen -> +3 dagen, minimaal vandaag
+    (() => {
+      const iso = (d: Date) => d.toISOString().slice(0, 10);
+      const today = new Date();
+      const t1 = new Date(); t1.setDate(today.getDate() + 1);
+      const t4 = new Date(); t4.setDate(today.getDate() + 4);
+      const start = $("#bk-start") as HTMLInputElement, end = $("#bk-end") as HTMLInputElement;
+      start.min = iso(today); end.min = iso(today);
+      start.value = iso(t1); end.value = iso(t4);
+      recalc();
+    })();
+
+    all("[data-next]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const to = Number((btn as HTMLElement).dataset.next);
+        if (to === 2 && !state.bike) { setErr(1, "Kies eerst een fiets om verder te gaan."); return; }
+        if (to === 2) recalc();
+        if (to === 3) {
+          if (!state.start || !state.end) { setErr(2, "Kies een start- en einddatum."); return; }
+          if (state.days <= 0) { setErr(2, "De einddatum moet na de startdatum liggen."); return; }
+          ($("#bk-review") as HTMLElement).textContent =
+            `${state.bike} · ${state.days} dag${state.days > 1 ? "en" : ""} (${fmt(state.start)} t/m ${fmt(state.end)}) · ${state.method}${state.helmet ? " · incl. MTB-helm" : ""} · geschat ${euro(state.total)}`;
+        }
+        go(to);
+      })
+    );
+    all("[data-prev]").forEach((btn) => btn.addEventListener("click", () => go(Number((btn as HTMLElement).dataset.prev))));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = (id: string) => (($(id) as HTMLInputElement)?.value || "").trim();
+      if (!val("#bk-name")) return setErr(3, "Vul je naam in.");
+      if (!val("#bk-email") || val("#bk-email").indexOf("@") < 1) return setErr(3, "Vul een geldig e-mailadres in.");
+      if (!val("#bk-phone")) return setErr(3, "Vul een telefoonnummer in.");
+      setErr(3, "");
+      const submit = document.getElementById("bk-submit") as HTMLButtonElement;
+      const orig = submit.textContent; submit.disabled = true; submit.textContent = "Versturen...";
+
+      const payload: Record<string, string> = {
+        access_key: (form.querySelector('[name="access_key"]') as HTMLInputElement).value,
+        subject: `Nieuwe reservering - ${state.bike}`,
+        from_name: (form.querySelector('[name="from_name"]') as HTMLInputElement).value,
+        botcheck: "",
+        naam: val("#bk-name"), email: val("#bk-email"), replyto: val("#bk-email"),
+        telefoon: val("#bk-phone"), fiets: state.bike, dagtarief: euro(state.rate),
+        weektarief: euro(state.weekly),
+        ophalen_bezorgen: state.method, startdatum: fmt(state.start), einddatum: fmt(state.end),
+        duur: state.days + " dag" + (state.days > 1 ? "en" : ""),
+        mtb_helm: state.helmet ? "Ja" : "Nee",
+        geschat_totaal: euro(state.total),
+        bezorgadres: val("#bk-area") || "-", opmerkingen: val("#bk-msg") || "-",
+      };
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        if (d.success) {
+          window.location.href = "/bedankt/?ref=reservering";
+        } else { setErr(3, "Het versturen is helaas niet gelukt. Probeer het opnieuw of gebruik het contactformulier."); submit.disabled = false; submit.textContent = orig; }
+      } catch { setErr(3, "Netwerkfout. Controleer je verbinding of gebruik het contactformulier."); submit.disabled = false; submit.textContent = orig; }
+    });
+
+    // deep link: /?fiets=E-Bike selecteert de fiets
+    const pre = new URLSearchParams(window.location.search).get("fiets");
+    if (pre) {
+      const m = all(".bk-bike").find((l) => (l.querySelector("input") as HTMLInputElement).value === pre);
+      if (m) (m as HTMLElement).click();
+    }
+  }
+</script>

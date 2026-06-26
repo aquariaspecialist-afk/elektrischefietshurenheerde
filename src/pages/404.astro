@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import { eur } from "../lib/format";
+import bikes from "../data/bikes.json";
+
+const popular = bikes;
+---
+<BaseLayout
+  title="Pagina niet gevonden | Fietsverhuur Epe"
+  description="Sorry, deze pagina bestaat niet. Bekijk ons fietsaanbod of neem contact op."
+  path="/404"
+  noindex
+>
+  <section class="bg-ink text-white">
+    <div class="container-site py-[clamp(64px,10vw,104px)] text-center">
+      <p class="eyebrow text-[#9b9b9b] mb-5">Fout 404</p>
+      <h1 class="text-[clamp(34px,6vw,60px)] font-bold tracking-tight leading-[1.1]">Deze pagina is verkeerd afgeslagen</h1>
+      <p class="mx-auto max-w-[46ch] mt-6 text-[18px] text-[#cfcfcf] leading-relaxed">
+        De pagina die je zoekt bestaat niet of is verplaatst. We helpen je weer op weg.
+      </p>
+      <div class="flex flex-wrap gap-3.5 justify-center mt-9">
+        <Button href="/" variant="primary">Terug naar home</Button>
+        <Button href="/#fietsen" variant="ghost">Bekijk de fietsen</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-[clamp(48px,8vw,72px)]">
+    <div class="container-site">
+      <p class="eyebrow text-faint text-center mb-8">Populaire fietsen</p>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {popular.map((b: any) => (
+          <a href={`/${b.slug}`} class="flex items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line bg-white px-5 py-4 hover:border-[#cfcfcf] transition-colors">
+            <span><span class="block font-semibold text-[15px] text-ink-soft">{b.name}</span><span class="text-[12px] text-muted">{b.category}</span></span>
+            <span class="font-bold text-[15px] whitespace-nowrap">{eur(b.daily_rate)}</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-center mt-10 text-[15px] text-muted">
+        Toch vastgelopen? <a href="/contact" class="text-ink-soft font-medium hover:underline">Neem contact op</a>
+        en we helpen je verder.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
