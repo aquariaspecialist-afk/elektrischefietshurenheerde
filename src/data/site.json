@@ -1,13 +1,13 @@
 {
-  "name": "Fietsverhuur Epe",
-  "domain": "elektrischefietshurenepe.nl",
+  "name": "Fietsverhuur Heerde",
+  "domain": "elektrischefietshurenheerde.nl",
   "lang": "nl",
   "currency": "EUR",
-  "location": "Epe, Heerde en Vaassen",
+  "location": "Heerde, Wapenveld en Veessen",
   "deposit": "€50",
   "minimums": { "instore_days": 1, "delivery_days": 1 },
   "price_range": { "from": 17.5, "to": 27.5 },
-  "delivery_areas": ["Epe", "Heerde", "Vaassen", "Emst", "Oene", "Wapenveld"],
+  "delivery_areas": ["Heerde", "Wapenveld", "Veessen", "Vorchten"],
   "nav": ["Home", "Fietsen", "Over ons", "Contact"],
   "web3forms_key": "3f735d7a-1e57-4419-bfa1-db0d6e7dc0ff"
 }

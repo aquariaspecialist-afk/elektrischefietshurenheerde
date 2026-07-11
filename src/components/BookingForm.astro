@@ -54,7 +54,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? site.web3forms_key;
       <div class="mb-4">
         <label class="block text-[13px] font-semibold mb-1.5">Ophalen of bezorgen</label>
         <select id="bk-method" name="ophalen_bezorgen" aria-label="Ophalen of bezorgen" class="bk-input">
-          <option value="Ophalen in Epe">Ophalen in Epe</option>
+          <option value="Ophalen in Heerde">Ophalen in Heerde</option>
           <option value="Bezorgen in de omgeving">Bezorgen in de omgeving (in overleg)</option>
         </select>
       </div>
@@ -90,7 +90,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? site.web3forms_key;
       </div>
       <div class="grid sm:grid-cols-2 gap-4 mt-1">
         <div><label class="block text-[13px] font-semibold mb-1.5">Telefoon</label><input type="tel" id="bk-phone" name="telefoon" placeholder="06 ..." aria-label="Telefoon" class="bk-input" /></div>
-        <div><label class="block text-[13px] font-semibold mb-1.5">Adres (bij bezorgen)</label><input type="text" id="bk-area" name="bezorgadres" placeholder="bijv. Epe, Heerde of camping" aria-label="Adres voor bezorgen" class="bk-input" /></div>
+        <div><label class="block text-[13px] font-semibold mb-1.5">Adres (bij bezorgen)</label><input type="text" id="bk-area" name="bezorgadres" placeholder="bijv. Heerde, Wapenveld of camping" aria-label="Adres voor bezorgen" class="bk-input" /></div>
       </div>
       <div class="mt-1"><label class="block text-[13px] font-semibold mb-1.5">Opmerkingen (optioneel)</label><textarea id="bk-msg" name="opmerkingen" rows="3" placeholder="Vragen of speciale wensen, bijv. een kinderzitje" aria-label="Opmerkingen (optioneel)" class="bk-input"></textarea></div>
       <div class="mt-4 text-[15px] text-body"><p class="font-bold text-ink-soft mb-1">Samenvatting</p><p id="bk-review">-</p></div>
@@ -106,12 +106,12 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? site.web3forms_key;
 
 <style>
   .bk-input { width:100%; padding:13px 14px; border:1px solid #d8d8d8; border-radius:8px; font-size:15px; font-family:inherit; color:#141414; background:#fff; }
-  .bk-input:focus { outline:none; border-color:#0e0e0e; }
-  .bk-btn-dark { background:#0e0e0e; color:#fff; padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px; }
-  .bk-btn-dark:hover { background:#2a2a2a; }
+  .bk-input:focus { outline:none; border-color:#1a63d1; box-shadow:0 0 0 3px rgba(26,99,209,0.12); }
+  .bk-btn-dark { background:#1a63d1; color:#fff; padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px; }
+  .bk-btn-dark:hover { background:#12489c; }
   .bk-btn-dark:disabled { opacity:.6; }
   .bk-btn-ghost { background:#fff; color:#0e0e0e; border:1px solid #cfcfcf; padding:13px 26px; border-radius:6px; font-weight:600; font-size:15px; }
-  .bk-bike.is-sel { border-color:#0e0e0e; box-shadow: inset 0 0 0 1px #0e0e0e; }
+  .bk-bike.is-sel { border-color:#1a63d1; box-shadow: inset 0 0 0 1px #1a63d1; }
 </style>
 
 <script>
@@ -130,7 +130,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? site.web3forms_key;
   if (form) {
     const $ = (s: string) => form.querySelector(s) as HTMLElement | null;
     const all = (s: string) => Array.from(form.querySelectorAll(s));
-    const state = { bike: "", rate: 0, weekly: 0, method: "Ophalen in Epe", start: "", end: "", days: 0, helmet: false, total: 0 };
+    const state = { bike: "", rate: 0, weekly: 0, method: "Ophalen in Heerde", start: "", end: "", days: 0, helmet: false, total: 0 };
 
     const go = (n: number) => {
       all("[data-pane]").forEach((p) => ((p as HTMLElement).hidden = (p as HTMLElement).dataset.pane !== String(n)));

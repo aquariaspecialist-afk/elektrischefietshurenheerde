@@ -24,15 +24,15 @@ const jsonld = [breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path
         <div class="mt-8">
           <h2 class="eyebrow text-accent mb-3">Bezorggebied</h2>
           <p class="text-[15px] text-muted leading-relaxed">
-            We bezorgen in overleg in Epe, Heerde, Vaassen, Emst, Oene en Wapenveld,
-            of je haalt je fiets op in Epe. We reageren meestal binnen een paar uur.
+            We bezorgen in overleg in Heerde, Wapenveld, Veessen en Vorchten,
+            of je haalt je fiets op in Heerde. We reageren meestal binnen een paar uur.
           </p>
         </div>
       </div>
 
       <form id="contact-form" class="bg-white border border-line rounded-2xl p-7 sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
         <input type="hidden" name="access_key" value={accessKey} />
-        <input type="hidden" name="subject" value="Nieuw bericht via elektrischefietshurenepe.nl" />
+        <input type="hidden" name="subject" value="Nieuw bericht via elektrischefietshurenheerde.nl" />
         <input type="hidden" name="from_name" value={site.name} />
         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -41,7 +41,7 @@ const jsonld = [breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path
         <div class="mb-4"><label class="block text-[13px] font-semibold mb-1.5">Telefoon (optioneel)</label><input type="tel" name="telefoon" placeholder="06 ..." aria-label="Telefoon (optioneel)" class="cf-input" /></div>
         <div class="mb-4"><label class="block text-[13px] font-semibold mb-1.5">Bericht</label><textarea name="bericht" rows="4" required placeholder="Waarmee kunnen we je helpen?" aria-label="Bericht" class="cf-input"></textarea></div>
         <p class="text-[#b00020] text-[13px] mb-3 min-h-[18px]" id="cf-err"></p>
-        <button type="submit" id="cf-submit" class="w-full rounded-[var(--radius-btn)] bg-ink px-7 py-[15px] text-[15px] font-semibold text-white hover:bg-[#2a2a2a] transition-colors disabled:opacity-60">Bericht versturen</button>
+        <button type="submit" id="cf-submit" class="w-full rounded-[var(--radius-btn)] bg-accent px-7 py-[15px] text-[15px] font-semibold text-white hover:bg-accent-hover transition-colors disabled:opacity-60">Bericht versturen</button>
       </form>
     </div>
   </section>
@@ -49,7 +49,7 @@ const jsonld = [breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path
 
 <style>
   .cf-input { width:100%; padding:13px 14px; border:1px solid #d8d8d8; border-radius:8px; font-size:15px; font-family:inherit; color:#141414; background:#fff; }
-  .cf-input:focus { outline:none; border-color:#0e0e0e; }
+  .cf-input:focus { outline:none; border-color:#1a63d1; box-shadow:0 0 0 3px rgba(26,99,209,0.12); }
 </style>
 
 <script>

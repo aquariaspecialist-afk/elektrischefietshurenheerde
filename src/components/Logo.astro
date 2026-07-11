@@ -6,16 +6,16 @@ interface Props {
   class?: string;
 }
 const { light = false, class: className = "" } = Astro.props;
-const ink = light ? "#ffffff" : "#0e0e0e";
-const accent = light ? "rgba(255,255,255,0.6)" : "#0d7d74";
+const ink = light ? "#ffffff" : "#0f1e3d";
+const accent = light ? "rgba(255,255,255,0.6)" : "#1a63d1";
 ---
 <a
   href="/"
   class={`group inline-flex items-center gap-2.5 ${className}`}
-  aria-label="Fietsverhuur Epe — home"
+  aria-label="Fietsverhuur Heerde — home"
 >
   <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" class="shrink-0">
-    <rect width="64" height="64" rx="12" fill={light ? "#ffffff" : "#0d7d74"} />
+    <rect width="64" height="64" rx="12" fill={light ? "#ffffff" : "#1a63d1"} />
     <g fill="none" stroke={light ? "#0e0e0e" : "#ffffff"} stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="20" cy="42" r="9" />
       <circle cx="44" cy="42" r="9" />
@@ -25,6 +25,6 @@ const accent = light ? "rgba(255,255,255,0.6)" : "#0d7d74";
     </g>
   </svg>
   <span class="font-bold tracking-tight text-[17px] leading-none" style={`color:${ink}`}>
-    Fietsverhuur <span style={`color:${accent};font-weight:600`}>Epe</span>
+    Fietsverhuur <span style={`color:${accent};font-weight:600`}>Heerde</span>
   </span>
 </a>

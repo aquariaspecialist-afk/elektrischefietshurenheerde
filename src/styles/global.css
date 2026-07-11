@@ -13,26 +13,26 @@
 }
 
 /* ----------------------------------------------------------------
-   Fietsverhuur Epe — design tokens
-   Minimal black-and-white system with a Veluwe teal accent.
+   Fietsverhuur Heerde — design tokens
+   Clean, light system with a fresh Veluwe blue accent + deep navy.
 ----------------------------------------------------------------- */
 @theme {
   --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, Helvetica, Arial, sans-serif;
 
-  /* Brand / ink scale */
-  --color-ink: #0e0e0e;        /* hero + dark sections, primary buttons */
-  --color-ink-soft: #141414;   /* body headings */
-  --color-body: #444444;       /* body copy */
-  --color-muted: #6f6f6f;      /* secondary copy — WCAG AA on white (5.1:1) */
-  --color-faint: #6f6f6f;      /* eyebrows / labels — WCAG AA on white */
+  /* Brand / ink scale — deep navy for a fresh, light look */
+  --color-ink: #0f1e3d;        /* hero + dark sections */
+  --color-ink-soft: #16233d;   /* body headings */
+  --color-body: #46505f;       /* body copy */
+  --color-muted: #616b79;      /* secondary copy — WCAG AA on white */
+  --color-faint: #616b79;      /* eyebrows / labels — WCAG AA on white */
 
-  /* Veluwe accent — Teal (WCAG AA on white, 5.0:1) */
-  --color-accent: #0d7d74;
-  --color-accent-hover: #0a5d56;
-  --color-surface: #f7f7f5;    /* alt section background */
-  --color-line: #ececec;       /* hairline borders */
-  --color-line-soft: #f0f0f0;
+  /* Veluwe accent — Fresh blue (WCAG AA on white, 5.6:1) */
+  --color-accent: #1a63d1;
+  --color-accent-hover: #12489c;
+  --color-surface: #f3f6fb;    /* light blue-tinted alt section background */
+  --color-line: #e6ebf2;       /* hairline borders */
+  --color-line-soft: #eef2f8;
 
   /* Layout */
   --container-site: 1120px;

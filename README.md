@@ -1,6 +1,6 @@
-# Fietsverhuur Epe
+# Fietsverhuur Heerde
 
-Elektrische fietsen en gewone fietsen huren in Epe, Heerde en Vaassen. Statische
+Elektrische fietsen en gewone fietsen huren in Heerde, Wapenveld en Veessen. Statische
 site gebouwd met **Astro 5 + Tailwind CSS v4**, gehost op **Cloudflare Pages**.
 
 ## Ontwikkelen

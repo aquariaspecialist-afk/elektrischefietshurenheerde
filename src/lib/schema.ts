@@ -1,6 +1,6 @@
 import site from "../data/site.json";
 
-const BASE = "https://elektrischefietshurenepe.nl";
+const BASE = "https://elektrischefietshurenheerde.nl";
 const abs = (p: string) => new URL(p, BASE).href;
 const nextYear = `${new Date().getFullYear() + 1}-12-31`;
 
@@ -37,14 +37,15 @@ export function localBusiness() {
     image: abs("/images/og-default.png"),
     logo: abs("/images/logo.png"),
     description:
-      "Betrouwbare fietsverhuur in Epe, Heerde en Vaassen. Goed onderhouden e-bikes, mountainbikes, tour- en moederfietsen, op te halen of te bezorgen in de omgeving.",
+      "Betrouwbare fietsverhuur in Heerde, Wapenveld en Veessen. Goed onderhouden e-bikes, mountainbikes, tour- en moederfietsen, op te halen of te bezorgen in de omgeving.",
     priceRange: "€€",
     areaServed: [
-      { "@type": "City", name: "Epe" },
       { "@type": "City", name: "Heerde" },
-      { "@type": "City", name: "Vaassen" },
+      { "@type": "City", name: "Wapenveld" },
+      { "@type": "City", name: "Veessen" },
+      { "@type": "City", name: "Vorchten" },
     ],
-    address: { "@type": "PostalAddress", addressLocality: "Epe", addressRegion: "Gelderland", addressCountry: "NL" },
+    address: { "@type": "PostalAddress", addressLocality: "Heerde", addressRegion: "Gelderland", addressCountry: "NL" },
   };
 }
 

@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // Production site URL — used for canonical URLs, sitemap and robots.txt
 export default defineConfig({
-  site: 'https://elektrischefietshurenepe.nl',
+  site: 'https://elektrischefietshurenheerde.nl',
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
